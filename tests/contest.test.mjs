@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
-import { gapsFor, loadRegistry, planMarkdown, rankTemplates, readBrief, safeTemplateFile } from '../scripts/contest.mjs';
+import { auditBrief, gapsFor, loadRegistry, planMarkdown, rankTemplates, readBrief, safeTemplateFile } from '../scripts/contest.mjs';
 
 const root=resolve('.'),web={id:'web',label:'Web',platforms:['web'],technologies:['Next.js'],deploymentTargets:['vm'],notes:''};
 describe('contest architecture selection',()=>{
@@ -16,5 +16,14 @@ describe('contest architecture selection',()=>{
   });
   it('rejects template path traversal',()=>{
     expect(()=>safeTemplateFile(root,'../secret')).toThrow('Unsafe template file');
+  });
+  it('requires an official source and evidence before a rule passes',()=>{
+    const brief={officialSources:[{url:'https://example.test/rules'}],requirements:[{id:'r1',text:'Use sponsor API',mandatory:true,sourceUrl:'https://example.test/rules',status:'verified',evidence:''}]};
+    expect(auditBrief(brief).intakeReady).toBe(true);
+    expect(auditBrief(brief).submissionReady).toBe(false);
+    brief.requirements[0].evidence='tests/api.test.ts';
+    expect(auditBrief(brief).submissionReady).toBe(true);
+    brief.requirements[0].sourceUrl='https://unlisted.test/rules';
+    expect(auditBrief(brief).submissionReady).toBe(false);
   });
 });

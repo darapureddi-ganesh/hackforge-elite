@@ -3,10 +3,14 @@
   "problem": "Help residents report and track service gaps",
   "sponsor": "Example sponsor",
   "deadline": "",
+  "officialSources": [],
   "targetPlatforms": ["web"],
   "mandatoryTechnologies": ["Next.js", "TypeScript"],
   "deploymentTarget": "vm",
   "rules": ["Public demo URL required", "Open-source repository required"],
+  "requirements": [
+    { "id": "public-demo-url", "text": "Public demo URL required", "category": "submission", "mandatory": true, "sourceUrl": "", "status": "unreviewed", "evidence": "" }
+  ],
   "judgingCriteria": [
     { "name": "Impact", "weight": 40 },
     { "name": "Technical execution", "weight": 35 },

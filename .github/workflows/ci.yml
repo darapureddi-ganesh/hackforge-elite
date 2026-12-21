@@ -15,8 +15,12 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run build
+      - run: npm run plan -- --brief competition.example.json
+      - run: npm run audit -- --brief competition.example.json
       - run: npm run generate -- --name "CI Sample" --description "Build verification"
       - run: npm ci
         working-directory: generated/ci-sample
       - run: npm run build
+        working-directory: generated/ci-sample
+      - run: npm run audit -- --brief competition.json
         working-directory: generated/ci-sample

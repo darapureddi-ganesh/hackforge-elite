@@ -22,17 +22,18 @@ npm run dev
 
 Open <http://localhost:3000>, register a local account, and create a workspace. The first `npm run pb` downloads a pinned PocketBase binary into ignored `.local/` and applies `pb_migrations/`. PocketBase runs at <http://127.0.0.1:8090>.
 
-## Plan for a competition
+## Understand and plan for a competition
 
-Copy `competition.example.json` to `competition.json` and fill in the official rules. Record every mandatory platform and technology explicitly. Then run:
+Give Codex the competition name and official link. It should follow [docs/COMPETITION_INTAKE.md](docs/COMPETITION_INTAKE.md), review the official challenge and rules, and fill `competition.json` with source-backed requirements. If no official link is available, it must flag the unknowns. You can also copy `competition.example.json` and fill it manually. Record every mandatory platform and technology explicitly. Then run:
 
 ```powershell
+npm run audit -- --brief competition.json --gate intake
 npm run plan -- --brief competition.json
 ```
 
-The plan reports which requirements the available starters cover and which need implementation or another template. Read the official rules yourself; free-form rules and submission items remain manual checklist items.
+The audit fails its intake gate when requirements have no recorded official source. The plan reports which requirements the available starters cover and which need implementation or another template. Review the official rules again before submitting; source-backed notes can become outdated.
 
-The workspace UI also has **Export brief**. Save the exported JSON as `competition.json` in the template repository, then run the planner against it.
+The workspace UI also has **Export brief**. Save the exported JSON as `competition.json` in the template repository, then run the audit and planner against it.
 
 ## Make an independent hackathon app
 
@@ -58,6 +59,8 @@ npm run build
 ```
 
 With PocketBase running, use `npm run test:integration` to check registration, persistence and cross-account authorization. CI runs the unit, type and build checks, plus a generated project build.
+
+Before a contest submission, run `npm run audit -- --brief competition.json --gate submission`. It requires recorded evidence for every mandatory rule. The command checks the brief's evidence fields; you must still inspect whether the evidence really proves the claim.
 
 For a local browser check, run `npx playwright install chromium` once, then `npm run test:e2e`. Playwright starts PocketBase and Next.js when they are not already running.
 

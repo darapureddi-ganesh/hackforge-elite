@@ -12,6 +12,7 @@
     "test:e2e": "playwright test",
     "pb": "node scripts/pocketbase.mjs",
     "plan": "node scripts/plan.mjs",
+    "audit": "node scripts/audit.mjs",
     "generate": "node scripts/generate.mjs",
     "backup": "node scripts/backup.mjs"
   },

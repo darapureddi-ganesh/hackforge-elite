@@ -1,11 +1,11 @@
 import { z } from 'zod';
 
 export const criterionSchema = z.object({ name: z.string().min(1), weight: z.number().min(0).max(100), score: z.number().min(0).max(5).default(0), rationale: z.string().default('') });
-export const requirementSchema = z.object({ id: z.string(), text: z.string().min(1), category: z.string().default('Rule'), status: z.enum(['pending','implemented','verified','blocked']).default('pending'), evidence: z.string().default('') });
+export const requirementSchema = z.object({ id: z.string(), text: z.string().min(1), category: z.string().default('Rule'), status: z.enum(['pending','implemented','verified','blocked']).default('pending'), sourceUrl: z.string().default(''), evidence: z.string().default('') });
 export const conceptSchema = z.object({ id: z.string(), name: z.string().min(1), users: z.string().default(''), solution: z.string().default(''), differentiator: z.string().default(''), scores: z.record(z.string(), z.number().min(0).max(5)).default({}), rationale: z.string().default('') });
 export const evidenceSchema = z.object({ id: z.string(), claim: z.string().min(1), method: z.string().default(''), result: z.string().default(''), reference: z.string().default(''), verified: z.boolean().default(false) });
 export const workspaceSchema = z.object({
-  description: z.string().default(''), sponsor: z.string().default(''), deadline: z.string().default(''), rules: z.string().default(''), targetPlatforms: z.array(z.string()).default([]), mandatoryTechnologies: z.array(z.string()).default([]), deploymentTarget: z.string().default(''), requirements: z.array(requirementSchema).default([]),
+  description: z.string().default(''), sponsor: z.string().default(''), deadline: z.string().default(''), officialUrl: z.string().default(''), rules: z.string().default(''), targetPlatforms: z.array(z.string()).default([]), mandatoryTechnologies: z.array(z.string()).default([]), deploymentTarget: z.string().default(''), requirements: z.array(requirementSchema).default([]),
   criteria: z.array(criterionSchema).default([]), concepts: z.array(conceptSchema).default([]), evidence: z.array(evidenceSchema).default([]),
   demo: z.object({ persona: z.string().default(''), scenario: z.string().default(''), steps: z.string().default(''), fallback: z.string().default('') }).default({ persona:'',scenario:'',steps:'',fallback:'' }),
   pitch: z.object({ tagline:z.string().default(''), gap:z.string().default(''), impact:z.string().default(''), limitations:z.string().default('') }).default({tagline:'',gap:'',impact:'',limitations:''})
@@ -23,7 +23,7 @@ export function scoreConcept(concept: Concept, criteria: WorkspaceData['criteria
 }
 export function readiness(data: WorkspaceData) {
   const requirements = data.requirements.length;
-  const verified = data.requirements.filter(r => r.status === 'verified' && r.evidence.trim()).length;
+  const verified = data.requirements.filter(r => r.status === 'verified' && r.sourceUrl.trim() && r.evidence.trim()).length;
   return { verified, requirements, percent: requirements ? Math.round(verified / requirements * 100) : 0 };
 }
 export function submissionMarkdown(name: string, problem: string, data: WorkspaceData) {

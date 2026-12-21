@@ -1,6 +1,7 @@
 {
   "name": "Field Assist",
   "problem": "Help field teams analyze observations on a phone",
+  "officialSources": [],
   "targetPlatforms": ["mobile"],
   "mandatoryTechnologies": ["Python", "Azure AI"],
   "deploymentTarget": "app store",
