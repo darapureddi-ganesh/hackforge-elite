@@ -1,0 +1,9 @@
+{
+  "name": "Field Assist",
+  "problem": "Help field teams analyze observations on a phone",
+  "targetPlatforms": ["mobile"],
+  "mandatoryTechnologies": ["Python", "Azure AI"],
+  "deploymentTarget": "app store",
+  "rules": ["Use the sponsor's AI service in the working demo"],
+  "submission": ["Mobile demo video", "Repository URL"]
+}

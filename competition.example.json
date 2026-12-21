@@ -1,0 +1,16 @@
+{
+  "name": "Civic Signal",
+  "problem": "Help residents report and track service gaps",
+  "sponsor": "Example sponsor",
+  "deadline": "",
+  "targetPlatforms": ["web"],
+  "mandatoryTechnologies": ["Next.js", "TypeScript"],
+  "deploymentTarget": "vm",
+  "rules": ["Public demo URL required", "Open-source repository required"],
+  "judgingCriteria": [
+    { "name": "Impact", "weight": 40 },
+    { "name": "Technical execution", "weight": 35 },
+    { "name": "Presentation", "weight": 25 }
+  ],
+  "submission": ["Repository URL", "Demo URL", "Three-minute pitch"]
+}

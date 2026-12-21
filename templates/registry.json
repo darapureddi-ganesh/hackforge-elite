@@ -1,0 +1,15 @@
+{
+  "templates": [
+    {
+      "id": "next-pocketbase",
+      "label": "Next.js + PocketBase web app",
+      "source": ".",
+      "platforms": ["web"],
+      "technologies": ["next.js", "typescript", "react", "tailwind css", "pocketbase", "sqlite"],
+      "deploymentTargets": ["self-hosted", "vm", "docker"],
+      "files": ["src", "pb_migrations", "tests/model.test.ts", "tests/integration.mjs", "tests/e2e/workspace.spec.ts", "scripts/pocketbase.mjs", "scripts/backup.mjs", "package.json", "package-lock.json", "tsconfig.json", "next.config.ts", "postcss.config.mjs", "playwright.config.ts", "vitest.config.ts", ".env.example", ".gitignore"],
+      "setup": ["npm ci", "npm run pb", "npm run dev"],
+      "notes": "PocketBase needs persistent storage and a reachable HTTP endpoint in the chosen deployment."
+    }
+  ]
+}

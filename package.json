@@ -11,6 +11,7 @@
     "test:integration": "node tests/integration.mjs",
     "test:e2e": "playwright test",
     "pb": "node scripts/pocketbase.mjs",
+    "plan": "node scripts/plan.mjs",
     "generate": "node scripts/generate.mjs",
     "backup": "node scripts/backup.mjs"
   },

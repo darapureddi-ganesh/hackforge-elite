@@ -6,4 +6,6 @@ Competition data is validated with Zod before saving. The readiness calculation 
 
 The generator copies the application source and migration into a separate directory, creates competition-specific instructions and configuration, and changes the theme tokens. Each generated app starts its own PocketBase instance and data directory. Only one app should bind ports 3000 and 8090 at a time unless ports are reconfigured.
 
-This first template uses Next.js and PocketBase. Competition-specific architecture changes belong in the generated repository. The generator registry can expand with complete templates later.
+The contest planner reads `competition.json` and the template registry. It compares declared platforms, mandatory technologies and deployment targets. A match is only a starting point; official rules and implementation evidence still determine compliance. Unmatched requirements appear in `ARCHITECTURE_PLAN.md` and generated Codex instructions. The generator copies only files listed by a registered template and prevents path traversal.
+
+The registry currently includes one complete Next.js and PocketBase web starter. A mobile, Python, blockchain or cloud-specific contest requires a complete registered starter or adaptation of the generated project. The platform does not claim to supply an implementation for every stack. Development can remain local while deployment and integrations follow the competition's requirements.
